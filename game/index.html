@@ -48,6 +48,42 @@ button{cursor:pointer;font:inherit}.primary{border:0;border-radius:8px;padding:1
  .footer{margin-top:18px;font-size:9px}
 }
 @media(max-width:370px){.wrap{padding-left:8px;padding-right:8px}.mobile{gap:6px}.mobile button{min-height:56px}.left{padding:8px}.left .label{font-size:8px}}
+/* Compact one-screen portrait layout for iPhone-sized displays */
+@media(max-width:760px) and (orientation:portrait){
+ html,body{min-height:100%;overscroll-behavior:none}
+ .wrap{padding:calc(5px + env(safe-area-inset-top)) 10px calc(6px + env(safe-area-inset-bottom))}
+ .top{margin-bottom:5px;min-height:22px}.brand{font-size:9px}
+ .sound{padding:5px 9px;font-size:11px}
+ h1{font-size:clamp(23px,6vw,30px);margin:2px 0 3px}
+ .sub{font-size:9px;margin-bottom:6px;line-height:1.2}
+ .layout{gap:6px}
+ .center{width:fit-content;max-width:100%;margin:0 auto}
+ #board{height:38svh;max-height:330px;width:auto;max-width:100%;aspect-ratio:1/2}
+ .actions{margin-top:5px;gap:6px}.actions button{min-height:30px;padding:4px;font-size:10px}
+ .left{padding:6px 8px;gap:3px}
+ .left .stat{margin:0}
+ .left .label{font-size:8px;margin-bottom:2px}
+ .left .value{font-size:clamp(13px,3.8vw,17px);line-height:1.1}
+ .right{padding:6px 8px;gap:5px}
+ .nextbox,.holdbox{height:52px}
+ .nextbox canvas{max-width:76px;max-height:48px}
+ .holdbox canvas{max-width:72px;max-height:46px}
+ .right .mini{font-size:9px}
+ .right .value{font-size:15px;line-height:1}
+ .mobile{margin:6px auto 0;gap:5px;width:min(100%,390px)}
+ .mobile button{min-height:clamp(34px,5.3svh,46px);padding:4px 2px;font-size:17px;border-radius:9px}
+ .mobile button[data-act="hold"],.mobile button[data-act="pause"],.mobile button[data-act="restart"],.mobile button[data-act="drop"]{font-size:11px}
+ .footer{margin-top:6px;font-size:8px}
+}
+@media(max-width:390px) and (orientation:portrait){
+ .wrap{padding-left:7px;padding-right:7px}
+ #board{height:36svh;max-height:300px}
+ .layout{gap:5px}
+ .mobile{gap:4px;margin-top:5px}
+ .mobile button{min-height:34px}
+ .left .value{font-size:13px}
+ .right{padding:5px}
+}
 @media(orientation:landscape) and (max-height:520px) and (max-width:900px){
  .wrap{padding-top:8px}.top{margin-bottom:6px}h1{font-size:26px}.sub{display:none}
  .layout{display:grid;grid-template-columns:minmax(0, min(42vw,300px)) minmax(130px,1fr);gap:12px;align-items:start}
