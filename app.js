@@ -12,6 +12,7 @@ let currentUser = null;
 let editingId = null;
 let authMode = "login";
 let busy = false;
+let activeSessionUserId = null;
 
 function setStatus(message, kind=""){ $("syncStatus").textContent=message; $("syncStatus").className="sync-status "+kind; }
 function setMessage(message, kind=""){ $("authMessage").textContent=message; $("authMessage").className="auth-message "+kind; }
@@ -67,9 +68,12 @@ async function migrateLocalData(){
   setMessage("本设备原有习惯和打卡记录已导入云端。","success");
 }
 async function handleSession(session){
-  currentUser=session?.user||null;updateAuthUI();
-  if(!currentUser){setStatus("本地模式");render();return;}
-  try{await cloudLoad();}catch(error){setStatus("同步失败","error");setMessage("云端同步失败："+(error.message||"请检查数据库表和 RLS 策略"),"error");}
+  const nextUser=session?.user||null;
+  if(!nextUser){currentUser=null;activeSessionUserId=null;updateAuthUI();setStatus("本地模式");render();return;}
+  currentUser=nextUser;updateAuthUI();
+  if(activeSessionUserId===nextUser.id)return;
+  activeSessionUserId=nextUser.id;
+  try{await cloudLoad();}catch(error){activeSessionUserId=null;setStatus("同步失败","error");setMessage("云端同步失败："+(error.message||"请检查数据库表和 RLS 策略"),"error");}
 }
 async function persistHabit(habit){
   if(!currentUser)return;
@@ -136,7 +140,7 @@ $("authForm").addEventListener("submit",async e=>{
 $("signOutBtn").addEventListener("click",async()=>{
   const {error}=await supabaseClient.auth.signOut();
   if(error){setMessage(error.message,"error");return;}
-  currentUser=null;updateAuthUI();setStatus("本地模式");setMessage("已退出登录。本机缓存仍保留。","success");
+  currentUser=null;activeSessionUserId=null;updateAuthUI();setStatus("本地模式");setMessage("已退出登录。本机缓存仍保留。","success");
 });
 async function init(){
   render();
