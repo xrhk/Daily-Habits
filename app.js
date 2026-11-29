@@ -13,6 +13,8 @@ let editingId = null;
 let authMode = "login";
 let busy = false;
 let activeSessionUserId = null;
+let draggingId = null;
+let dragMoved = false;
 
 function setStatus(message, kind=""){ $("syncStatus").textContent=message; $("syncStatus").className="sync-status "+kind; }
 function setMessage(message, kind=""){ $("authMessage").textContent=message; $("authMessage").className="auth-message "+kind; }
@@ -24,7 +26,7 @@ function render(){
   const done=state.habits.filter(h=>completed(h.id)).length,total=state.habits.length;
   $("progressText").textContent=`${done} / ${total}`;
   $("progressBar").style.width=total?`${done/total*100}%`:"0%";
-  $("habitList").innerHTML=total?state.habits.map(h=>`<article class="habit-row"><div class="habit-main"><div class="habit-emoji">${escapeHtml(h.emoji)}</div><div><div class="habit-name">${escapeHtml(h.name)}</div><div class="habit-meta">${completed(h.id)?"今日已完成":"今日待完成"}</div></div></div><div class="habit-actions"><button class="icon-btn" data-edit="${h.id}" aria-label="编辑">编辑</button><button class="check ${completed(h.id)?"done":""}" data-toggle="${h.id}" aria-label="标记完成">${completed(h.id)?"✓":""}</button></div></article>`).join(""):'<div class="empty">还没有习惯，点击「添加习惯」开始建立日常。</div>';
+  $("habitList").innerHTML=total?state.habits.map(h=>`<article class="habit-row ${draggingId===h.id?"is-dragging":""}" data-habit-id="${escapeHtml(h.id)}"><div class="habit-main"><button class="drag-handle" type="button" data-drag-handle="${escapeHtml(h.id)}" aria-label="拖动调整顺序" title="按住拖动排序">⠿</button><div class="habit-emoji">${escapeHtml(h.emoji)}</div><div><div class="habit-name">${escapeHtml(h.name)}</div><div class="habit-meta">${completed(h.id)?"今日已完成":"今日待完成"}</div></div></div><div class="habit-actions"><button class="icon-btn" data-edit="${escapeHtml(h.id)}" aria-label="编辑">编辑</button><button class="check ${completed(h.id)?"done":""}" data-toggle="${escapeHtml(h.id)}" aria-label="标记完成">${completed(h.id)?"✓":""}</button></div></article>`).join(""):'<div class="empty">还没有习惯，点击「添加习惯」开始建立日常。</div>';
   const days=Object.keys(state.records).sort().reverse().slice(0,7);
   $("historyList").innerHTML=days.length?days.map(day=>`<div class="history-item"><span>${dateText(day)}</span><strong>${(state.records[day]||[]).length} 项完成</strong></div>`).join(""):'<div class="history-item muted">完成习惯后，这里会显示记录。</div>';
 }
@@ -77,8 +79,28 @@ async function handleSession(session){
 }
 async function persistHabit(habit){
   if(!currentUser)return;
-  const {error}=await supabaseClient.from("habits").upsert({id:habit.id,user_id:currentUser.id,name:habit.name,emoji:habit.emoji,is_active:true},{onConflict:"id"});
+  const sort_order=state.habits.findIndex(h=>h.id===habit.id);
+  const {error}=await supabaseClient.from("habits").upsert({id:habit.id,user_id:currentUser.id,name:habit.name,emoji:habit.emoji,sort_order,is_active:true},{onConflict:"id"});
   if(error)throw error;
+}
+async function persistHabitOrder(){
+  if(!currentUser||!supabaseClient)return;
+  const updates=state.habits.map((habit,index)=>supabaseClient.from("habits").update({sort_order:index}).eq("id",habit.id).eq("user_id",currentUser.id));
+  const results=await Promise.all(updates);
+  const failed=results.find(result=>result.error);
+  if(failed)throw failed.error;
+  setStatus("排序已同步","online");
+}
+function moveHabit(draggedId,targetId){
+  if(!draggedId||!targetId||draggedId===targetId)return false;
+  const from=state.habits.findIndex(h=>h.id===draggedId);
+  const to=state.habits.findIndex(h=>h.id===targetId);
+  if(from<0||to<0||from===to)return false;
+  const [moved]=state.habits.splice(from,1);
+  state.habits.splice(to,0,moved);
+  saveLocal();
+  render();
+  return true;
 }
 async function toggleHabit(id){
   const day=today();state.records[day] ||= [];
@@ -105,9 +127,36 @@ $("habitForm").addEventListener("submit",async e=>{
   if(currentUser){try{await persistHabit(habit);setStatus("已同步","online");}catch(error){setMessage("习惯已保存在本机，但云端保存失败："+error.message,"error");setStatus("同步失败","error");}}
 });
 $("habitList").addEventListener("click",async e=>{
+  if(e.target.closest("[data-drag-handle]"))return;
   const toggle=e.target.closest("[data-toggle]");if(toggle){await toggleHabit(toggle.dataset.toggle);return;}
   const edit=e.target.closest("[data-edit]");if(edit){const h=state.habits.find(x=>x.id===edit.dataset.edit);if(h)openDialog(h);}
 });
+$("habitList").addEventListener("pointerdown",e=>{
+  const handle=e.target.closest("[data-drag-handle]");
+  if(!handle)return;
+  draggingId=handle.dataset.dragHandle;
+  dragMoved=false;
+  handle.setPointerCapture?.(e.pointerId);
+  render();
+  e.preventDefault();
+});
+$("habitList").addEventListener("pointermove",e=>{
+  if(!draggingId)return;
+  const target=document.elementFromPoint(e.clientX,e.clientY)?.closest("[data-habit-id]");
+  if(target&&moveHabit(draggingId,target.dataset.habitId))dragMoved=true;
+  e.preventDefault();
+});
+const finishHabitDrag=async()=>{
+  if(!draggingId)return;
+  const didMove=dragMoved;
+  draggingId=null;dragMoved=false;render();
+  if(didMove&&currentUser){
+    try{await persistHabitOrder();}
+    catch(error){setStatus("排序同步失败","error");setMessage("顺序已保存在本机，但云端保存失败："+error.message,"error");}
+  }
+};
+$("habitList").addEventListener("pointerup",finishHabitDrag);
+$("habitList").addEventListener("pointercancel",finishHabitDrag);
 $("exportBtn").addEventListener("click",()=>{
   const blob=new Blob([JSON.stringify(state,null,2)],{type:"application/json"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download=`daily-habits-${today()}.json`;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
 });
