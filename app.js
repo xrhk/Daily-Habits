@@ -136,11 +136,10 @@ $("habitList").addEventListener("pointerdown",e=>{
   if(!handle)return;
   draggingId=handle.dataset.dragHandle;
   dragMoved=false;
-  handle.setPointerCapture?.(e.pointerId);
   render();
   e.preventDefault();
 });
-$("habitList").addEventListener("pointermove",e=>{
+document.addEventListener("pointermove",e=>{
   if(!draggingId)return;
   const target=document.elementFromPoint(e.clientX,e.clientY)?.closest("[data-habit-id]");
   if(target&&moveHabit(draggingId,target.dataset.habitId))dragMoved=true;
@@ -155,8 +154,8 @@ const finishHabitDrag=async()=>{
     catch(error){setStatus("排序同步失败","error");setMessage("顺序已保存在本机，但云端保存失败："+error.message,"error");}
   }
 };
-$("habitList").addEventListener("pointerup",finishHabitDrag);
-$("habitList").addEventListener("pointercancel",finishHabitDrag);
+document.addEventListener("pointerup",finishHabitDrag);
+document.addEventListener("pointercancel",finishHabitDrag);
 $("exportBtn").addEventListener("click",()=>{
   const blob=new Blob([JSON.stringify(state,null,2)],{type:"application/json"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download=`daily-habits-${today()}.json`;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
 });
