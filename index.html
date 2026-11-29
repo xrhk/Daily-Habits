@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f7fb">
+  <title>Daily Habits · 每日习惯</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <div><p class="eyebrow">DAILY HABITS</p><h1>每日习惯</h1><p class="sub">把重要的事，变成每天的小行动。</p></div>
+      <button id="exportBtn" class="button secondary">导出数据</button>
+    </header>
+    <section class="date-panel">
+      <div><p class="eyebrow">TODAY</p><h2 id="todayLabel">—</h2></div>
+      <div class="progress-wrap"><strong id="progressText">0 / 0</strong><div class="progress"><span id="progressBar"></span></div><small>今日完成</small></div>
+    </section>
+    <section class="section-head"><div><p class="eyebrow">YOUR ROUTINE</p><h2>今日习惯</h2></div><button id="addHabitBtn" class="button primary">＋ 添加习惯</button></section>
+    <section id="habitList" class="habit-list" aria-live="polite"></section>
+    <section class="section-head history-head"><div><p class="eyebrow">RECENT ACTIVITY</p><h2>最近记录</h2></div></section>
+    <section id="historyList" class="history-list"></section>
+    <footer>数据仅保存在当前浏览器。请定期导出备份。</footer>
+  </main>
+  <dialog id="habitDialog">
+    <form id="habitForm" method="dialog">
+      <h2 id="dialogTitle">添加习惯</h2>
+      <label>习惯名称<input id="habitName" maxlength="40" required placeholder="例如：晨跑 3 km"></label>
+      <label>Emoji<input id="habitEmoji" maxlength="4" value="✨" placeholder="✨"></label>
+      <div class="dialog-actions"><button type="button" id="cancelDialog" class="button secondary">取消</button><button class="button primary" type="submit">保存</button></div>
+    </form>
+  </dialog>
+  <input id="importInput" type="file" accept="application/json,.json" hidden>
+  <script src="app.js"></script>
+</body>
+</html>
