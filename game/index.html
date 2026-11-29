@@ -19,10 +19,45 @@ button{cursor:pointer;font:inherit}.primary{border:0;border-radius:8px;padding:1
 .holdbox{height:96px;display:flex;justify-content:center;align-items:center;background:#090817;border:1px solid #ffffff18;border-radius:8px;margin-bottom:17px}.holdbox canvas{width:100%;max-width:130px}
 .help{font-size:11px;line-height:1.9;color:#aaa5cc}.key{display:inline-block;min-width:22px;text-align:center;border:1px solid #615b88;border-radius:4px;padding:0 5px;color:#eeeaff;margin:1px}
 .actions{display:flex;gap:8px;margin-top:12px}.actions button{flex:1;border:1px solid #ffffff2c;background:#ffffff0b;color:#e7e2ff;border-radius:7px;padding:9px 4px;font-size:12px}
-.mobile{display:none;max-width:340px;margin:16px auto 0;grid-template-columns:repeat(4,1fr);gap:8px}.mobile button{border:1px solid #8b7bce66;background:#201b3e;color:white;border-radius:10px;padding:13px 4px;font-size:18px;box-shadow:inset 0 1px #ffffff15;touch-action:manipulation}
+.mobile{display:none;max-width:420px;margin:16px auto 0;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;touch-action:none;user-select:none;-webkit-user-select:none}
+.mobile button{min-height:58px;border:1px solid #8b7bce88;background:linear-gradient(145deg,#29234d,#17142f);color:#fff;border-radius:13px;padding:10px 4px;font-size:20px;font-weight:800;box-shadow:inset 0 1px #ffffff20,0 5px 14px #0005;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+.mobile button:active{background:linear-gradient(145deg,#51458a,#28204c);border-color:var(--cyan);transform:scale(.96);box-shadow:0 0 18px #54f6ff55}
+.mobile button[data-act="drop"]{background:linear-gradient(145deg,#145b68,#182d51);border-color:#54f6ff99;color:#9ffaff}
+.mobile button[data-act="hold"]{font-size:14px;letter-spacing:.06em}
+.mobile button[data-act="pause"],.mobile button[data-act="restart"]{font-size:16px}
 .footer{text-align:center;color:#625d82;font-size:10px;letter-spacing:.16em;margin-top:25px}
-@media(max-width:760px){.layout{grid-template-columns:minmax(0,340px) minmax(100px,145px);gap:10px}.left{grid-column:2;grid-row:1}.center{grid-column:1;grid-row:1}.right{grid-column:2;grid-row:1;margin-top:230px}.left .stat{margin-bottom:12px}.left .value{font-size:21px}.left .help{display:none}.right{padding:10px}.mobile{display:grid}.sub{margin-bottom:16px}.wrap{padding:17px 10px 28px}}
-@media(max-width:390px){.layout{grid-template-columns:minmax(0,1fr) 105px;gap:7px}.panel{padding:10px}.value{font-size:20px}.right{margin-top:210px}}
+@media(max-width:760px){
+ body{min-height:100svh;padding-bottom:env(safe-area-inset-bottom)}
+ .wrap{width:100%;padding:calc(12px + env(safe-area-inset-top)) 12px calc(22px + env(safe-area-inset-bottom))}
+ .top{margin-bottom:14px}.brand{font-size:10px;letter-spacing:.2em}
+ h1{font-size:clamp(30px,9vw,42px);margin:5px 0}.sub{font-size:10px;letter-spacing:.06em;margin-bottom:14px}
+ .layout{display:flex;flex-direction:column;align-items:stretch;gap:12px;width:100%}
+ .center{order:1;width:min(100%,390px);align-self:center}
+ #board{width:100%;height:auto;aspect-ratio:1/2;touch-action:none}
+ .left{order:2;width:100%;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding:10px}
+ .left .stat{margin:0;min-width:0;text-align:center}.left .label{font-size:9px;letter-spacing:.08em;margin-bottom:4px}.left .value{font-size:clamp(16px,5vw,22px);overflow:hidden}
+ .left>.label,.left .help{display:none}
+ .right{order:3;width:100%;margin:0!important;padding:12px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;align-items:center}
+ .right>.label:nth-of-type(1),.right>.label:nth-of-type(2){display:none}
+ .nextbox,.holdbox{margin:0;height:78px;min-width:0}.nextbox canvas{max-width:110px;max-height:76px}.holdbox canvas{max-width:100px;max-height:70px}
+ .right>.label:nth-of-type(3){margin:0}.right>.mini{margin:0}.right>div[style]{display:none}
+ .right>.label:nth-of-type(4){margin:0}.right .value{font-size:19px}
+ .mobile{display:grid;width:min(100%,390px);margin:12px auto 0;gap:8px}
+ .mobile button{min-height:62px;font-size:22px}
+ .actions{margin-top:10px}.actions button{min-height:42px;font-size:13px}
+ .footer{margin-top:18px;font-size:9px}
+}
+@media(max-width:370px){.wrap{padding-left:8px;padding-right:8px}.mobile{gap:6px}.mobile button{min-height:56px}.left{padding:8px}.left .label{font-size:8px}}
+@media(orientation:landscape) and (max-height:520px) and (max-width:900px){
+ .wrap{padding-top:8px}.top{margin-bottom:6px}h1{font-size:26px}.sub{display:none}
+ .layout{display:grid;grid-template-columns:minmax(0, min(42vw,300px)) minmax(130px,1fr);gap:12px;align-items:start}
+ .center{grid-column:1;grid-row:1;width:min(42vw,300px)}
+ #board{width:100%;height:auto}
+ .left{grid-column:2;grid-row:1;display:grid;grid-template-columns:repeat(4,1fr)}
+ .right{grid-column:2;grid-row:2;margin:0!important}
+ .mobile{grid-column:2;display:grid;grid-template-columns:repeat(4,1fr);margin:8px 0 0}
+ .mobile button{min-height:44px}
+}
 </style></head>
 <body><main class="wrap">
 <header class="top"><div class="brand">✦ NEO TOKYO / ARCADE SYSTEM</div><button class="sound" id="sound">♫ 音效：开</button></header>
@@ -46,7 +81,9 @@ button{cursor:pointer;font:inherit}.primary{border:0;border-radius:8px;padding:1
  <div style="height:15px"></div><div class="label">COMBO</div><div class="value" id="combo">×0</div>
 </aside>
 </section>
-<div class="mobile" aria-label="触屏操作"><button data-act="left">←</button><button data-act="rotate">↻</button><button data-act="right">→</button><button data-act="drop">⇊</button><button data-act="hold">HOLD</button><button data-act="down">↓</button><button data-act="pause">Ⅱ</button><button data-act="restart">⟲</button></div>
+<div class="mobile" aria-label="iPhone触屏操作">
+<button data-act="left" aria-label="左移">◀</button><button data-act="rotate" aria-label="旋转">↻</button><button data-act="right" aria-label="右移">▶</button><button data-act="down" aria-label="加速下落">▼</button>
+<button data-act="drop" aria-label="直接落底">⤓ 落底</button><button data-act="hold" aria-label="暂存方块">HOLD</button><button data-act="pause" aria-label="暂停游戏">Ⅱ 暂停</button><button data-act="restart" aria-label="重新开始">⟲ 重开</button></div>
 <div class="footer">NEON ARCADE PROJECT　✦　BUILT FOR THE NIGHT OWL</div>
 </main>
 <script>
@@ -101,7 +138,7 @@ function beep(freq,dur){if(!soundOn)return;try{audio=audio||new(window.AudioCont
 document.addEventListener('keydown',e=>{if(['ArrowLeft','ArrowRight','ArrowDown','ArrowUp',' '].includes(e.key))e.preventDefault();if(e.key==='ArrowLeft')move(-1,0);else if(e.key==='ArrowRight')move(1,0);else if(e.key==='ArrowDown'){if(move(0,1))score++;}else if(e.key==='ArrowUp'||e.key==='x'||e.key==='X')rotatePiece();else if(e.key===' ')hardDrop();else if(e.key==='c'||e.key==='C')hold();else if(e.key==='p'||e.key==='P')pause();});
 $('start').onclick=()=>{if(paused){paused=false;$('overlay').classList.add('hidden');$('status').textContent='SYSTEM ONLINE';last=performance.now();raf=requestAnimationFrame(loop);}else reset();};
 $('pause').onclick=pause;$('restart').onclick=reset;$('sound').onclick=()=>{soundOn=!soundOn;$('sound').textContent='♫ 音效：'+(soundOn?'开':'关');};
-document.querySelectorAll('[data-act]').forEach(b=>{let act=b.dataset.act,run=()=>{if(act==='left')move(-1,0);if(act==='right')move(1,0);if(act==='down'){if(move(0,1))score++;}if(act==='rotate')rotatePiece();if(act==='drop')hardDrop();if(act==='hold')hold();if(act==='pause')pause();if(act==='restart')reset();draw();};b.addEventListener('pointerdown',e=>{e.preventDefault();run();if(['left','right','down'].includes(act)){b.repeatTimer=setInterval(run,115);}});['pointerup','pointerleave','pointercancel'].forEach(ev=>b.addEventListener(ev,()=>clearInterval(b.repeatTimer)));});
+document.querySelectorAll('[data-act]').forEach(b=>{const act=b.dataset.act;const repeatable=['left','right','down'].includes(act);const run=()=>{if(act==='left')move(-1,0);else if(act==='right')move(1,0);else if(act==='down'){if(move(0,1)){score++;update();}}else if(act==='rotate')rotatePiece();else if(act==='drop')hardDrop();else if(act==='hold')hold();else if(act==='pause')pause();else if(act==='restart')reset();draw();};const stop=()=>{if(b.repeatTimer){clearInterval(b.repeatTimer);b.repeatTimer=null;}};b.addEventListener('pointerdown',e=>{e.preventDefault();if(b.setPointerCapture){try{b.setPointerCapture(e.pointerId);}catch(_){}}run();if(repeatable)b.repeatTimer=setInterval(run,105);});['pointerup','pointerleave','pointercancel','lostpointercapture'].forEach(ev=>b.addEventListener(ev,e=>{e.preventDefault?.();stop();}));b.addEventListener('contextmenu',e=>e.preventDefault());});
 best=best||0;$('best').textContent=String(best).padStart(6,'0');grid=Array.from({length:ROWS},()=>Array(COLS).fill(''));cur=random();next=random();draw();drawSide();
 })();
 </script></body></html>
