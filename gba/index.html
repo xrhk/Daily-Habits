@@ -47,7 +47,18 @@
     footer{text-align:center;color:#7181a7;font-size:10px;margin-top:19px;letter-spacing:.4px}
     .loading{position:absolute;inset:0;display:grid;place-items:center;background:radial-gradient(circle,#17294b,#05070c);z-index:2;text-align:center;padding:20px}.loading.hidden{display:none}.loader-orb{font-size:34px;animation:pulse 1.3s infinite}.loading p{font-size:12px;color:#b8c8e8}@keyframes pulse{50%{transform:scale(1.18);filter:drop-shadow(0 0 14px #65f3ff)}}
     @media(max-width:800px){.hero{grid-template-columns:1fr}.side{display:grid;grid-template-columns:1fr 1fr}.side .card:first-child{grid-column:1/-1}}
-    @media(max-width:520px){.shell{width:94vw;padding-top:17px}.console{padding:11px;border-radius:20px}.screen-frame{padding:7px}#game{min-height:220px}.side{grid-template-columns:1fr}.side .card:first-child{grid-column:auto}.live{font-size:8px}.console-bottom{padding-top:13px}}
+    @media(max-width:800px){
+      #game{aspect-ratio:auto;height:clamp(455px,calc(66.6667vw + 230px),560px);min-height:455px}
+      #game .ejs_canvas{object-position:top center}
+      #game .ejs_virtualGamepad_parent{bottom:0}
+      #game .ejs_virtualGamepad_left,#game .ejs_virtualGamepad_right{bottom:0}
+      #game .ejs_virtualGamepad_left{left:12px}
+      #game .ejs_virtualGamepad_right{right:12px}
+      #game .ejs_virtualGamepad_bottom{bottom:8px}
+      #game .ejs_virtualGamepad_top{bottom:auto;top:0}
+      .console-bottom{display:none}
+    }
+    @media(max-width:520px){.shell{width:94vw;padding-top:17px}.console{padding:11px;border-radius:20px}.screen-frame{padding:7px}.side{grid-template-columns:1fr}.side .card:first-child{grid-column:auto}.live{font-size:8px}}
   </style>
 </head>
 <body>
@@ -129,12 +140,19 @@
       window.EJS_startOnLoaded = true;
       window.EJS_browserMode = 'mobile';
       window.EJS_controlScheme = 'gba';
-      window.EJS_volume = 0.75;
+      window.EJS_volume = 0.60;
       window.EJS_language = 'en-US';
       window.EJS_color = '#65f3ff';
       window.EJS_backgroundColor = '#05070c';
       window.EJS_fullscreenOnLoaded = false;
-      window.EJS_DEBUG_XX = true;
+      window.EJS_DEBUG_XX = false;
+      window.EJS_VirtualGamepadSettings = [
+        { type: "dpad", id: "dpad", location: "left", left: "0%", right: "0%", top: "0%", joystickInput: false, inputValues: [4, 5, 6, 7] },
+        { type: "button", text: "A", id: "a", location: "right", left: 12, top: 24, bold: true, fontSize: 25, input_value: 0 },
+        { type: "button", text: "B", id: "b", location: "right", left: 72, top: 62, bold: true, fontSize: 25, input_value: 8 },
+        { type: "button", text: "SELECT", id: "select", location: "center", left: 0, top: 0, fontSize: 11, block: true, input_value: 2 },
+        { type: "button", text: "START", id: "start", location: "center", left: 66, top: 0, fontSize: 11, block: true, input_value: 3 }
+      ];
 
       const old = document.getElementById('emulator-loader');
       if (old) old.remove();
