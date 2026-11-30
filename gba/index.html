@@ -142,8 +142,10 @@
       script.id = 'emulator-loader';
       script.src = DATA_URL + 'loader.js';
       script.onload = () => {
-        loadingText.textContent = '模拟器已载入，正在读取 32 MB 游戏文件…';
-        setStatus('正在读取游戏文件');
+        booted = true;
+        clearTimeout(loadingTimer);
+        loading.classList.add('hidden');
+        setStatus('模拟器已载入，正在读取游戏文件');
       };
       script.onerror = () => {
         launchButton.disabled = false;
