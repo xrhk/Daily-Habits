@@ -61,7 +61,7 @@
         <div class="console-top"><span>GAME BOY ADVANCE</span><span>NO. 001 · PLAYER 01</span></div>
         <div class="screen-frame">
           <div id="game">
-            <div class="loading" id="loading"><div><div class="loader-orb">🎮</div><p id="loadingText">正在启动掌机核心…</p></div></div>
+            <div class="loading" id="loading"><div><div class="loader-orb">🎮</div><p id="loadingText">准备启动掌机核心</p><button id="launchGame" class="primary" style="margin-top:14px;min-width:190px">▶ 点击启动游戏</button><p style="font-size:10px;margin-top:12px">首次启动需要下载模拟器核心，请稍候</p></div></div>
           </div>
           <div class="screen-caption"><span class="status"><i class="dot"></i><span id="statusText">等待模拟器启动</span></span><span>240 × 160 · GBA</span></div>
         </div>
@@ -108,42 +108,68 @@
     const statusText = document.getElementById('statusText');
     const loadingText = document.getElementById('loadingText');
     let booted = false;
+    let loadingTimer = null;
 
     function setStatus(text) { statusText.textContent = text; }
+
     function bootGame() {
-      booted = false;
-      loading.classList.remove('hidden');
-      loadingText.textContent = '正在启动掌机核心…';
-      setStatus('正在加载 ROM');
+      if (booted) return;
+      const launchButton = document.getElementById('launchGame');
+      launchButton.disabled = true;
+      launchButton.textContent = '正在启动…';
+      loadingText.textContent = '正在下载模拟器核心，请保持页面打开…';
+      setStatus('正在启动模拟器');
+
+      // EmulatorJS must be started after a real user gesture on mobile browsers.
       window.EJS_player = '#game';
       window.EJS_core = 'gba';
-      window.EJS_gameUrl = ROM_URL;
+      window.EJS_gameUrl = new URL('./Craft%20Sword%203h.gba', window.location.href).href;
       window.EJS_gameName = 'Craft Sword 3h';
       window.EJS_pathtodata = DATA_URL;
       window.EJS_startOnLoaded = true;
+      window.EJS_browserMode = 'mobile';
+      window.EJS_controlScheme = 'gba';
       window.EJS_volume = 0.75;
-      window.EJS_language = 'zh-CN';
-      window.EJS_Buttons = { volume: true, mute: true, fullscreen: true, saveState: true, loadState: true };
+      window.EJS_language = 'en-US';
       window.EJS_color = '#65f3ff';
       window.EJS_backgroundColor = '#05070c';
       window.EJS_fullscreenOnLoaded = false;
-      window.EJS_onGameStart = function () {
-        booted = true;
-        loading.classList.add('hidden');
-        setStatus('游戏运行中 · 音频由 ROM 实时输出');
-      };
+      window.EJS_DEBUG_XX = true;
+
       const old = document.getElementById('emulator-loader');
       if (old) old.remove();
       const script = document.createElement('script');
       script.id = 'emulator-loader';
       script.src = DATA_URL + 'loader.js';
-      script.onload = () => { loadingText.textContent = '正在载入游戏资源…'; };
+      script.onload = () => {
+        loadingText.textContent = '模拟器已载入，正在读取 32 MB 游戏文件…';
+        setStatus('正在读取游戏文件');
+      };
       script.onerror = () => {
-        loadingText.textContent = '模拟器核心加载失败，请检查网络后重新加载';
+        launchButton.disabled = false;
+        launchButton.textContent = '↻ 重试启动';
+        loadingText.textContent = '模拟器核心加载失败，请检查网络后重试';
         setStatus('核心加载失败');
       };
       document.body.appendChild(script);
+
+      loadingTimer = setTimeout(() => {
+        if (!booted) {
+          launchButton.disabled = false;
+          launchButton.textContent = '↻ 如果没有启动，点击重试';
+          loadingText.textContent = '加载时间较长。请确认网络正常，或点击重试。';
+        }
+      }, 45000);
     }
+
+    document.getElementById('launchGame').addEventListener('click', bootGame);
+    window.addEventListener('error', event => {
+      if (event.message) setStatus('页面错误：' + event.message.slice(0, 70));
+    });
+    window.addEventListener('unhandledrejection', event => {
+      setStatus('加载异常，请刷新后重试');
+    });
+
     document.getElementById('fullscreen').addEventListener('click', () => {
       const target = document.querySelector('#game canvas') || document.getElementById('game');
       if (target.requestFullscreen) target.requestFullscreen();
@@ -151,7 +177,6 @@
     document.getElementById('restart').addEventListener('click', () => location.reload());
     document.getElementById('reload').addEventListener('click', () => location.reload());
 
-    bootGame();
   </script>
 </body>
 </html>
