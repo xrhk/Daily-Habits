@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#090d20">
+  <meta name="description" content="A neon anime-inspired Game Boy Advance web console.">
+  <title>NEON GBA · Pocket Arcade</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800&family=Noto+Sans+SC:wght@400;500;700;900&display=swap');
+    :root{color-scheme:dark;--bg:#090d20;--panel:#111a35;--line:#34466f;--cyan:#65f3ff;--pink:#ff5db1;--violet:#a78bfa;--muted:#a9b6d7}
+    *{box-sizing:border-box}
+    body{margin:0;min-height:100vh;color:#f5f7ff;font-family:'Noto Sans SC',system-ui,sans-serif;background:radial-gradient(ellipse at 15% 8%,#28366b 0,transparent 34%),radial-gradient(ellipse at 88% 22%,#542454 0,transparent 28%),linear-gradient(145deg,#080b19,#10172e 55%,#090d20);overflow-x:hidden}
+    body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.17;background-image:linear-gradient(rgba(120,180,255,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(120,180,255,.12) 1px,transparent 1px);background-size:34px 34px;mask-image:linear-gradient(to bottom,black,transparent 85%)}
+    .shell{width:min(1180px,94vw);margin:auto;padding:28px 0 36px;position:relative}
+    header{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:22px}
+    .brand{display:flex;align-items:center;gap:13px}.brand-mark{width:48px;height:48px;border:1px solid #65f3ff88;border-radius:15px;display:grid;place-items:center;background:linear-gradient(145deg,#1a3354,#281b4b);box-shadow:0 0 25px #65f3ff25;font-size:25px}
+    h1{font:800 clamp(19px,3vw,27px) Orbitron,sans-serif;letter-spacing:2px;margin:0}.subtitle{font-size:11px;color:var(--muted);letter-spacing:2px;margin-top:4px}
+    .live{border:1px solid #65f3ff55;color:var(--cyan);border-radius:999px;padding:8px 12px;font:600 10px Orbitron,sans-serif;letter-spacing:1px;background:#65f3ff0d}
+    .hero{display:grid;grid-template-columns:minmax(0,1fr) 285px;gap:18px;align-items:stretch}
+    .console{padding:17px;border:1px solid #6b83b855;border-radius:27px;background:linear-gradient(145deg,#1a2446ed,#0c1329f2);box-shadow:0 24px 70px #0008,inset 0 1px #ffffff18;position:relative;overflow:hidden}
+    .console:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 35%,#ffffff08 48%,transparent 60%)}
+    .console-top{display:flex;justify-content:space-between;align-items:center;margin:0 4px 13px;color:#aebde0;font:600 10px Orbitron,sans-serif;letter-spacing:1.5px}
+    .screen-frame{background:linear-gradient(135deg,#070a13,#151b2b);padding:12px;border-radius:17px;border:1px solid #8296c34a;box-shadow:inset 0 0 25px #000c}
+    #game{width:100%;aspect-ratio:4/3;min-height:260px;background:#05070c;border-radius:8px;overflow:hidden;position:relative}
+    #game canvas{max-width:100%;max-height:100%;object-fit:contain}
+    .screen-caption{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:10px 3px 0;color:#92a2c7;font-size:11px}
+    .status{display:flex;align-items:center;gap:7px}.dot{width:7px;height:7px;border-radius:50%;background:#ffca70;box-shadow:0 0 10px currentColor}
+    .console-bottom{display:flex;justify-content:space-between;align-items:center;padding:17px 8px 3px}
+    .dpad{width:96px;height:76px;position:relative;filter:drop-shadow(0 5px 5px #0008)}
+    .dpad span{position:absolute;background:linear-gradient(145deg,#34466c,#17213b);border:1px solid #60749d55}
+    .dpad .v{width:29px;height:76px;left:33px;top:0;border-radius:7px}.dpad .h{width:96px;height:29px;left:0;top:23px;border-radius:7px}
+    .dpad:after{content:"";position:absolute;width:20px;height:20px;left:38px;top:28px;background:#273657;border-radius:50%}
+    .ab{display:flex;gap:12px;transform:rotate(-17deg);padding-right:7px}.key{width:43px;height:43px;border-radius:50%;display:grid;place-items:center;font:800 16px Orbitron,sans-serif;border:1px solid #ffffff55;box-shadow:0 5px 0 #0008,inset 0 2px #ffffff44}.key.a{background:linear-gradient(145deg,#ff70bd,#a92e79)}.key.b{background:linear-gradient(145deg,#8c83ff,#4843a8)}
+    .center-keys{display:flex;gap:13px;align-items:center}.pill-key{width:47px;height:10px;border-radius:99px;background:#65749a;box-shadow:0 3px 0 #050914;transform:rotate(-18deg)}.pill-label{font-size:8px;color:#8192b8;text-align:center;margin-top:9px;letter-spacing:1px}
+    .side{display:flex;flex-direction:column;gap:14px}
+    .card{border:1px solid #6b83b844;border-radius:20px;padding:17px;background:linear-gradient(145deg,#182342e8,#0d1429e8);box-shadow:0 14px 35px #0004}
+    .card h2{font:700 11px Orbitron,sans-serif;letter-spacing:1.5px;color:var(--cyan);margin:0 0 14px}
+    .game-title{font-size:18px;font-weight:900;margin-bottom:5px}.muted{color:var(--muted);font-size:12px;line-height:1.65}
+    .actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:15px}
+    button{font:700 12px 'Noto Sans SC',sans-serif;color:#f4f6ff;border:1px solid #8296c355;background:linear-gradient(145deg,#28375d,#17213d);padding:11px 10px;border-radius:11px;cursor:pointer;transition:.18s}
+    button:hover{transform:translateY(-2px);border-color:#65f3ff99;box-shadow:0 5px 18px #65f3ff20}button:active{transform:translateY(0)}
+    .primary{grid-column:1/-1;background:linear-gradient(100deg,#176c83,#5742a3);border-color:#65f3ff88}
+    .sound-row{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:12px;color:#dce5ff}.sound-row input{accent-color:#65f3ff;width:100px}
+    .sound-note{font-size:10px;color:#8999bd;line-height:1.6;margin-top:10px}
+    .tips{display:grid;gap:9px}.tip{display:flex;gap:9px;align-items:flex-start;font-size:11px;color:#b8c5e3;line-height:1.5}.tip b{color:#fff;min-width:34px}
+    footer{text-align:center;color:#7181a7;font-size:10px;margin-top:19px;letter-spacing:.4px}
+    .loading{position:absolute;inset:0;display:grid;place-items:center;background:radial-gradient(circle,#17294b,#05070c);z-index:2;text-align:center;padding:20px}.loading.hidden{display:none}.loader-orb{font-size:34px;animation:pulse 1.3s infinite}.loading p{font-size:12px;color:#b8c8e8}@keyframes pulse{50%{transform:scale(1.18);filter:drop-shadow(0 0 14px #65f3ff)}}
+    @media(max-width:800px){.hero{grid-template-columns:1fr}.side{display:grid;grid-template-columns:1fr 1fr}.side .card:first-child{grid-column:1/-1}}
+    @media(max-width:520px){.shell{width:94vw;padding-top:17px}.console{padding:11px;border-radius:20px}.screen-frame{padding:7px}#game{min-height:220px}.side{grid-template-columns:1fr}.side .card:first-child{grid-column:auto}.live{font-size:8px}.console-bottom{padding-top:13px}}
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <header>
+      <div class="brand"><div class="brand-mark">✦</div><div><h1>NEON GBA</h1><div class="subtitle">POCKET ARCADE · ANIME EDITION</div></div></div>
+      <div class="live">● SYSTEM READY</div>
+    </header>
+    <section class="hero">
+      <div class="console">
+        <div class="console-top"><span>GAME BOY ADVANCE</span><span>NO. 001 · PLAYER 01</span></div>
+        <div class="screen-frame">
+          <div id="game">
+            <div class="loading" id="loading"><div><div class="loader-orb">🎮</div><p id="loadingText">正在启动掌机核心…</p></div></div>
+          </div>
+          <div class="screen-caption"><span class="status"><i class="dot"></i><span id="statusText">等待模拟器启动</span></span><span>240 × 160 · GBA</span></div>
+        </div>
+        <div class="console-bottom">
+          <div class="dpad" aria-label="方向键装饰"><span class="v"></span><span class="h"></span></div>
+          <div class="center-keys"><div><div class="pill-key"></div><div class="pill-label">SELECT</div></div><div><div class="pill-key"></div><div class="pill-label">START</div></div></div>
+          <div class="ab"><div class="key b">B</div><div class="key a">A</div></div>
+        </div>
+      </div>
+      <aside class="side">
+        <section class="card">
+          <h2>▶ NOW PLAYING</h2>
+          <div class="game-title">Craft Sword 3h</div>
+          <div class="muted">Game Boy Advance · 本地仓库 ROM</div>
+          <div class="actions">
+            <button class="primary" id="fullscreen">⛶ 全屏游戏</button>
+            <button id="restart">↻ 重新启动</button>
+            <button id="reload">⌁ 重新加载</button>
+          </div>
+        </section>
+        <section class="card">
+          <h2>♫ GAME AUDIO</h2>
+          <div class="sound-row"><span>游戏原生音乐 / 音效</span><span id="audioLabel">开启</span></div>
+          <div class="sound-row" style="margin-top:12px"><label for="volume">音量</label><input id="volume" type="range" min="0" max="100" value="75"></div>
+          <div class="sound-note">声音由 GBA 模拟器实时运行 ROM 产生。浏览器首次播放可能需要点击游戏画面后才会启用音频。</div>
+        </section>
+        <section class="card">
+          <h2>⌘ CONTROL GUIDE</h2>
+          <div class="tips">
+            <div class="tip"><b>方向</b><span>键盘方向键 / 屏幕触控方向键</span></div>
+            <div class="tip"><b>A / B</b><span>X / Z 键（可在模拟器设置中调整）</span></div>
+            <div class="tip"><b>START</b><span>Enter 键</span></div>
+            <div class="tip"><b>SELECT</b><span>右 Shift 键</span></div>
+            <div class="tip"><b>存档</b><span>使用模拟器菜单中的 Save/Load State</span></div>
+          </div>
+        </section>
+      </aside>
+    </section>
+    <footer>NEON GBA · Runs in your browser · Use your own legally obtained game files</footer>
+  </main>
+  <script>
+    const ROM_URL = './Craft%20Sword%203h.gba';
+    const DATA_URL = 'https://cdn.emulatorjs.org/stable/data/';
+    const loading = document.getElementById('loading');
+    const statusText = document.getElementById('statusText');
+    const loadingText = document.getElementById('loadingText');
+    let booted = false;
+
+    function setStatus(text) { statusText.textContent = text; }
+    function bootGame() {
+      booted = false;
+      loading.classList.remove('hidden');
+      loadingText.textContent = '正在启动掌机核心…';
+      setStatus('正在加载 ROM');
+      window.EJS_player = '#game';
+      window.EJS_core = 'gba';
+      window.EJS_gameUrl = ROM_URL;
+      window.EJS_gameName = 'Craft Sword 3h';
+      window.EJS_pathtodata = DATA_URL;
+      window.EJS_startOnLoaded = true;
+      window.EJS_color = '#65f3ff';
+      window.EJS_backgroundColor = '#05070c';
+      window.EJS_fullscreenOnLoaded = false;
+      window.EJS_onGameStart = function () {
+        booted = true;
+        loading.classList.add('hidden');
+        setStatus('游戏运行中 · 音频由 ROM 实时输出');
+      };
+      const old = document.getElementById('emulator-loader');
+      if (old) old.remove();
+      const script = document.createElement('script');
+      script.id = 'emulator-loader';
+      script.src = DATA_URL + 'loader.js';
+      script.onload = () => { loadingText.textContent = '正在载入游戏资源…'; };
+      script.onerror = () => {
+        loadingText.textContent = '模拟器核心加载失败，请检查网络后重新加载';
+        setStatus('核心加载失败');
+      };
+      document.body.appendChild(script);
+    }
+    document.getElementById('fullscreen').addEventListener('click', () => {
+      const target = document.querySelector('#game canvas') || document.getElementById('game');
+      if (target.requestFullscreen) target.requestFullscreen();
+    });
+    document.getElementById('restart').addEventListener('click', () => location.reload());
+    document.getElementById('reload').addEventListener('click', () => bootGame());
+    document.getElementById('volume').addEventListener('input', e => {
+      const value = Number(e.target.value);
+      document.getElementById('audioLabel').textContent = value === 0 ? '静音' : value + '%';
+      if (window.EJS_emulator && window.EJS_emulator.audioContext) {
+        window.EJS_emulator.audioContext.resume?.();
+      }
+      // EmulatorJS owns the audio mixer; the slider is a UI hint until its runtime API is available.
+    });
+    bootGame();
+  </script>
+</body>
+</html>
