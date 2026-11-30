@@ -84,9 +84,8 @@
         </section>
         <section class="card">
           <h2>♫ GAME AUDIO</h2>
-          <div class="sound-row"><span>游戏原生音乐 / 音效</span><span id="audioLabel">开启</span></div>
-          <div class="sound-row" style="margin-top:12px"><label for="volume">音量</label><input id="volume" type="range" min="0" max="100" value="75"></div>
-          <div class="sound-note">声音由 GBA 模拟器实时运行 ROM 产生。浏览器首次播放可能需要点击游戏画面后才会启用音频。</div>
+          <div class="sound-row"><span>游戏原生音乐 / 音效</span><span>♫ ON</span></div>
+          <div class="sound-note">声音由 GBA 模拟器实时运行 ROM 产生，不是外接背景音乐。请使用模拟器工具栏的音量与静音按钮调节；浏览器首次播放可能需要点击游戏画面后才会启用音频。</div>
         </section>
         <section class="card">
           <h2>⌘ CONTROL GUIDE</h2>
@@ -122,6 +121,9 @@
       window.EJS_gameName = 'Craft Sword 3h';
       window.EJS_pathtodata = DATA_URL;
       window.EJS_startOnLoaded = true;
+      window.EJS_volume = 0.75;
+      window.EJS_language = 'zh-CN';
+      window.EJS_Buttons = { volume: true, mute: true, fullscreen: true, saveState: true, loadState: true };
       window.EJS_color = '#65f3ff';
       window.EJS_backgroundColor = '#05070c';
       window.EJS_fullscreenOnLoaded = false;
@@ -147,15 +149,8 @@
       if (target.requestFullscreen) target.requestFullscreen();
     });
     document.getElementById('restart').addEventListener('click', () => location.reload());
-    document.getElementById('reload').addEventListener('click', () => bootGame());
-    document.getElementById('volume').addEventListener('input', e => {
-      const value = Number(e.target.value);
-      document.getElementById('audioLabel').textContent = value === 0 ? '静音' : value + '%';
-      if (window.EJS_emulator && window.EJS_emulator.audioContext) {
-        window.EJS_emulator.audioContext.resume?.();
-      }
-      // EmulatorJS owns the audio mixer; the slider is a UI hint until its runtime API is available.
-    });
+    document.getElementById('reload').addEventListener('click', () => location.reload());
+
     bootGame();
   </script>
 </body>
