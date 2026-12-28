@@ -1,0 +1,20 @@
+{
+  "name": "dark-tide-survivors",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "2D 俯视角割草生存游戏（纯 H5 Canvas）",
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "pack": "node tools/build.mjs --zip",
+    "serve": "python3 -m http.server 8000 --bind 127.0.0.1 --directory dist",
+    "report": "node tools/report.mjs",
+    "sim": "node tools/sim.mjs",
+    "combos": "node tools/combos.mjs",
+    "rares": "node tools/rares.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.12",
+    "subset-font": "^2.9.0"
+  }
+}
