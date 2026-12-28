@@ -1,0 +1,41 @@
+name: Import Dark Tide Dungeon from Gitee
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/import-dark-tide-dungeon.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Daily-Habits
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Clone source project
+        run: |
+          git clone --depth 1 --branch master https://gitee.com/brunosteve/game1.git /tmp/game1
+
+      - name: Copy project into games directory
+        run: |
+          mkdir -p games/dark-tide-dungeon
+          cp -a /tmp/game1/. games/dark-tide-dungeon/
+
+      - name: Commit imported project
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add games/dark-tide-dungeon
+          if ! git diff --cached --quiet; then
+            git commit -m "Import Dark Tide Dungeon game from Gitee"
+            git push
+          else
+            echo "No changes to import."
+          fi
