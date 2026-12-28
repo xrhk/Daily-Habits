@@ -23,16 +23,18 @@ jobs:
         run: |
           git clone --depth 1 --branch master https://gitee.com/brunosteve/game1.git /tmp/game1
 
-      - name: Copy project into games directory
+      - name: Copy project as regular files (not a Git submodule)
         run: |
+          rm -rf games/dark-tide-dungeon
           mkdir -p games/dark-tide-dungeon
           cp -a /tmp/game1/. games/dark-tide-dungeon/
+          rm -rf games/dark-tide-dungeon/.git
 
       - name: Commit imported project
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add games/dark-tide-dungeon
+          git add -A games/dark-tide-dungeon
           if ! git diff --cached --quiet; then
             git commit -m "Import Dark Tide Dungeon game from Gitee"
             git push
