@@ -48,6 +48,18 @@ export class UI {
     this.hudT = 0;
     this.stick = { active: false, id: -1, ox: 0, oy: 0, dx: 0, dy: 0, R: 42 };
     this.lastAffixSig = '';
+    // CC0 battle BGM: HydroGene, JRPG Epic Rock Battle Theme #1
+    this.bgm = new Audio('https://raw.githubusercontent.com/tegnike/aozora-islands/main/src/assets/audio/battle_music_final_loop.mp3');
+    this.bgm.loop = true;
+    this.bgm.preload = 'auto';
+    this.bgm.volume = 0.42;
+    this.bgmMuted = false;
+    this.bgmReady = false;
+    this.bgm.addEventListener('error', () => console.warn('背景音乐加载失败'));
+    this.startBgm = () => {
+      if (this.bgmMuted) return;
+      this.bgm.play().then(() => { this.bgmReady = true; }).catch(() => {});
+    };
     this.buildHud();
   }
 
@@ -195,6 +207,22 @@ export class UI {
     this.root.className = 'show titlemode';
     this.root.scrollTop = 0;
     const p = this.root.firstElementChild;
+    // 音乐控制常驻主菜单；首次触摸/点击后解锁 iOS Safari 音频播放。
+    p.insertAdjacentHTML('beforeend', '<button class="bgm-toggle" type="button" aria-label="背景音乐">♫ 音乐开</button>');
+    const bgmBtn = p.querySelector('.bgm-toggle');
+    const syncBgmButton = () => {
+      bgmBtn.textContent = this.bgmMuted ? '♫ 音乐关' : '♫ 音乐开';
+      bgmBtn.classList.toggle('muted', this.bgmMuted);
+    };
+    syncBgmButton();
+    p.addEventListener('pointerdown', () => this.startBgm(), { once: true });
+    bgmBtn.addEventListener('click', (ev) => {
+      ev.stopPropagation();
+      this.bgmMuted = !this.bgmMuted;
+      if (this.bgmMuted) this.bgm.pause();
+      else this.startBgm();
+      syncBgmButton();
+    });
     const pick = (d) => {
       const n = WEAPONS.length;
       st.weapon = WEAPONS[(idx + d + n) % n].id;
