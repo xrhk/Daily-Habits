@@ -45,6 +45,10 @@ export class Renderer {
     this.swordsmanPortraitLoaded = false;
     this.swordsmanPortrait.onload = () => { this.swordsmanPortraitLoaded = true; };
     this.swordsmanPortrait.src = './assets/0D820CFF-F8E6-4C72-AC86-736F4A628BDC.png';
+    this.staffkingPortrait = new Image();
+    this.staffkingPortraitLoaded = false;
+    this.staffkingPortrait.onload = () => { this.staffkingPortraitLoaded = true; };
+    this.staffkingPortrait.src = './assets/9C1A582E-4594-4B4C-9294-49B5DB8FD4D2.png';
     this.white = tint(img, '#ffffff');
     this.ice = tint(img, 'rgba(120,200,255,0.55)');
     this.fire = tint(img, 'rgba(255,120,40,0.45)');
@@ -922,8 +926,52 @@ export class Renderer {
     if (!blink) {
       if (weapon?.id === 'mage') this.drawMage(p, t);
       else if (weapon?.id === 'swordsman') this.drawSwordsman(p, t);
+      else if (weapon?.id === 'staffking') this.drawStaffKing(p, t);
       else this.sprite(p.hurt > 0 ? this.white : this.img, PLAYER_TILE, p.x, p.y + (p.moving ? Math.sin(t * 16) * 1.2 : 0) - 2, PLAYER_SIZE, p.face < 0);
     }
+  }
+
+  // 第三职业专属棍圣：短发圆框眼镜、蓝色绒衣、金饰腰带与红金金箍棒。
+  drawStaffKing(p, t) {
+    const g = this.g;
+    const bob = p.moving ? Math.sin(t * 16) * 1.15 : Math.sin(t * 2.5) * 0.35;
+    g.save();
+    g.translate(p.x, p.y - 2 + bob);
+    if (p.face < 0) g.scale(-1, 1);
+    // 红金金箍棒，随移动轻微摆动
+    g.save();
+    g.translate(10, -5);
+    g.rotate(p.moving ? Math.sin(t * 16) * 0.12 : -0.18);
+    g.fillStyle = '#8e2d19'; g.fillRect(7, -18, 3, 37);
+    g.fillStyle = '#d84b25'; g.fillRect(7, -17, 1, 35);
+    g.fillStyle = '#f6c653'; g.fillRect(5, -19, 7, 3); g.fillRect(5, 17, 7, 3);
+    g.fillStyle = '#fff0a0'; g.fillRect(7, -21, 3, 2); g.fillRect(7, 20, 3, 2);
+    g.restore();
+    // 深蓝绒衣与白色毛领
+    g.fillStyle = '#142d57'; g.fillRect(-11, -3, 22, 18); g.fillRect(-14, 3, 28, 10);
+    g.fillStyle = '#2d5687'; g.fillRect(-10, -1, 20, 14);
+    g.fillStyle = '#e9e4d8'; g.fillRect(-10, -5, 20, 4); g.fillRect(-8, -7, 5, 3); g.fillRect(4, -7, 5, 3);
+    // 金色肩饰、腰带、徽章与红色垂带
+    g.fillStyle = '#a87935'; g.fillRect(-13, -5, 9, 5); g.fillRect(4, -5, 9, 5);
+    g.fillStyle = '#f4ca62'; g.fillRect(-12, -5, 7, 1); g.fillRect(5, -5, 7, 1);
+    g.fillStyle = '#563b2a'; g.fillRect(-11, 7, 22, 3);
+    g.fillStyle = '#e9b84b'; g.fillRect(-2, 6, 5, 5);
+    g.fillStyle = '#a83226'; g.fillRect(-3, 10, 2, 7); g.fillRect(1, 10, 2, 7);
+    // 黑褐长裤与金纹靴
+    g.fillStyle = '#332b31'; g.fillRect(-9, 13, 7, 6); g.fillRect(2, 13, 7, 6);
+    g.fillStyle = '#c18a3d'; g.fillRect(-9, 17, 7, 2); g.fillRect(2, 17, 7, 2);
+    // 脸、耳朵、短发
+    g.fillStyle = '#efbd91'; g.fillRect(-8, -16, 16, 13); g.fillRect(-10, -12, 2, 5); g.fillRect(8, -12, 2, 5);
+    g.fillStyle = '#17151d'; g.fillRect(-10, -20, 20, 6); g.fillRect(-8, -23, 16, 5); g.fillRect(-5, -25, 10, 3);
+    g.fillRect(-11, -16, 3, 5); g.fillRect(8, -17, 3, 5);
+    g.fillStyle = '#38313c'; g.fillRect(-6, -21, 4, 2); g.fillRect(2, -22, 4, 2);
+    // 黑框眼镜与眼睛
+    g.strokeStyle = '#17151d'; g.lineWidth = 1.6;
+    g.beginPath(); g.arc(-4.2, -11, 3.5, 0, Math.PI * 2); g.arc(4.2, -11, 3.5, 0, Math.PI * 2); g.stroke();
+    g.fillStyle = '#263b52'; g.fillRect(-5, -12, 2, 2); g.fillRect(3, -12, 2, 2);
+    g.fillStyle = '#7b493e'; g.fillRect(-1, -6, 2, 1);
+    if (p.hurt > 0) { g.globalAlpha = 0.28; g.fillStyle = '#fff'; g.fillRect(-13, -25, 27, 44); }
+    g.restore();
   }
 
   // 暗潮地牢专属主角：圆框眼镜少年法师，蓝金长袍。像素块绘制，避免额外素材依赖。
