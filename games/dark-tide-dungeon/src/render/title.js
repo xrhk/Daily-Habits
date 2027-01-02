@@ -299,7 +299,7 @@ export function drawTitleScene(r, t, weapon, color) {
     g.imageSmoothingEnabled = false;
   } else if (weapon?.id === 'staffking') {
     r.drawStaffKing({ x: px, y: py + bob, face: 1, moving: false, hurt: 0 }, t);
-  } else { else if (weapon?.id === 'nezha' && r.nezhaPortraitLoaded) {
+  } else if (weapon?.id === 'nezha' && r.nezhaPortraitLoaded) {
     const portraitH = Math.min(vh * 0.48, 320);
     const portraitW = portraitH * 2 / 3;
     g.save();
@@ -312,7 +312,7 @@ export function drawTitleScene(r, t, weapon, color) {
     g.imageSmoothingEnabled = false;
   } else if (weapon?.id === 'nezha') {
     r.drawNezha({ x: px, y: py + bob, face: 1, moving: false, hurt: 0 }, t);
-  }
+  } else {
     r.sprite(r.img, 85, px, py + bob - 4, 66, false);
   }
   if (weapon && weapon.art && weapon.id !== 'mage') {
