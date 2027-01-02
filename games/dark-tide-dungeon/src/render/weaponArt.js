@@ -77,6 +77,16 @@ const ART = {
     r(g, 5, -3.5, 5, 7, '#e8d8b0');
     r(g, -3, -2, 3, 4, c);
   },
+  sword(g, c) {
+    // 蓝金长剑：握柄、护手与发光剑刃
+    r(g, -5, -1.5, 9, 3, '#7a4a25');
+    r(g, -4, -2.5, 3, 5, '#d6b46a');
+    r(g, 2, -5, 3, 10, '#d6b46a');
+    r(g, 5, -2, 23, 4, '#dceeff');
+    r(g, 7, -1, 20, 2, '#65baff');
+    r(g, 25, -2, 4, 4, '#ffffff');
+    r(g, -7, -1, 3, 3, '#3b2418');
+  },
   fist(g, c) {
     r(g, -2, -4, 8, 8, '#5a4a40');
     r(g, 4, -4.5, 4, 9, c);
@@ -86,7 +96,7 @@ const ART = {
 };
 
 // 枪口 / 尖端位置（相对握把），发光和枪口火焰用
-export const TIP = { pistol: 12, rifle: 19, shotgun: 17, sniper: 24, staff: 15, flamer: 14, hammer: 15, tesla: 15, laser: 16, axe: 12, horn: 10, fist: 9 };
+export const TIP = { sword: 29, pistol: 12, rifle: 19, shotgun: 17, sniper: 24, staff: 15, flamer: 14, hammer: 15, tesla: 15, laser: 16, axe: 12, horn: 10, fist: 9 };
 
 export function drawWeapon(g, art, x, y, ang, color, t, opts = {}) {
   const fn = ART[art] || ART.pistol;
