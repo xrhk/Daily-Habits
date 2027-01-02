@@ -9,7 +9,7 @@ const DEFAULT = () => ({
   unlocked: WEAPONS.filter((w) => !w.unlock).map((w) => w.id),
   best: {},
   runs: 0,
-  settings: { sound: true, autoCast: false, debug: false, numbers: true, diff: 'normal', weapon: 'pistol' },
+  settings: { sound: true, autoCast: false, debug: false, numbers: true, diff: 'normal', weapon: 'mage' },
 });
 
 export function loadSave() {
