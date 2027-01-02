@@ -260,9 +260,23 @@ export function drawTitleScene(r, t, weapon, color) {
   g.beginPath();
   g.ellipse(px, py + 26, 22, 6, 0, 0, TAU);
   g.fill();
-  if (weapon?.id === 'mage') r.drawMage({ x: px, y: py + bob, face: 1, moving: false, hurt: 0 }, t);
-  else r.sprite(r.img, 85, px, py + bob - 4, 66, false);
-  if (weapon && weapon.art) {
+  if (weapon?.id === 'mage' && r.magePortraitLoaded) {
+    const portraitH = Math.min(vh * 0.46, 300);
+    const portraitW = portraitH * 2 / 3;
+    g.save();
+    g.globalAlpha = 1;
+    g.imageSmoothingEnabled = true;
+    g.shadowColor = 'rgba(55,130,255,0.48)';
+    g.shadowBlur = 24;
+    g.drawImage(r.magePortrait, px - portraitW / 2, py - portraitH * 0.68 + bob, portraitW, portraitH);
+    g.restore();
+    g.imageSmoothingEnabled = false;
+  } else if (weapon?.id === 'mage') {
+    r.drawMage({ x: px, y: py + bob, face: 1, moving: false, hurt: 0 }, t);
+  } else {
+    r.sprite(r.img, 85, px, py + bob - 4, 66, false);
+  }
+  if (weapon && weapon.art && weapon.id !== 'mage') {
     const ang = -0.35 + Math.sin(t * 1.1) * 0.06;
     if (weapon.behavior === 'sweep') drawWeapon(g, 'axe', px + 10, py + 6 + bob, -1.1, color, t, { scale: 2.6 });
     else drawWeapon(g, weapon.art, px + 9, py + 7 + bob, ang, color, t, { scale: 2.4 });
