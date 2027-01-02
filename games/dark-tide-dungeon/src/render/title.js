@@ -273,6 +273,8 @@ export function drawTitleScene(r, t, weapon, color) {
     g.imageSmoothingEnabled = false;
   } else if (weapon?.id === 'mage') {
     r.drawMage({ x: px, y: py + bob, face: 1, moving: false, hurt: 0 }, t);
+  } else if (weapon?.id === 'swordsman') {
+    r.drawSwordsman({ x: px, y: py + bob, face: 1, moving: false, hurt: 0 }, t);
   } else {
     r.sprite(r.img, 85, px, py + bob - 4, 66, false);
   }
