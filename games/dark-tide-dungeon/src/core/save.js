@@ -3,7 +3,7 @@ import { CONFIG } from '../config.js';
 import { WEAPONS } from '../data/weapons.js';
 
 const DEFAULT = () => ({
-  v: 1,
+  v: 2,
   gold: 0,
   meta: {},
   unlocked: WEAPONS.filter((w) => !w.unlock).map((w) => w.id),
@@ -25,6 +25,9 @@ export function loadSave() {
     if (s.best && typeof s.best === 'object') d.best = s.best;
     d.runs = s.runs | 0;
     if (s.settings && typeof s.settings === 'object') Object.assign(d.settings, s.settings);
+    // v1 存档迁移：新增专属魔法师后，首次升级时默认切换到职业列表第一位。
+    if ((s.v | 0) < 2) d.settings.weapon = 'mage';
+    d.v = 2;
     if (!d.unlocked.includes(d.settings.weapon)) d.settings.weapon = d.unlocked[0];
   } catch (e) {
     /* 损坏的存档：按无存档继续 */
