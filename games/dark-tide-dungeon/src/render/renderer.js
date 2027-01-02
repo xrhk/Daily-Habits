@@ -53,6 +53,10 @@ export class Renderer {
     this.nezhaPortraitLoaded = false;
     this.nezhaPortrait.onload = () => { this.nezhaPortraitLoaded = true; };
     this.nezhaPortrait.src = './assets/C8E717F0-DB17-46C1-9CF6-6C7752065AB7.png';
+    this.princessPortrait = new Image();
+    this.princessPortraitLoaded = false;
+    this.princessPortrait.onload = () => { this.princessPortraitLoaded = true; };
+    this.princessPortrait.src = './assets/309D3744-FCBF-4516-92AD-C1FB6AB30E99.png';
     this.white = tint(img, '#ffffff');
     this.ice = tint(img, 'rgba(120,200,255,0.55)');
     this.fire = tint(img, 'rgba(255,120,40,0.45)');
@@ -932,6 +936,7 @@ export class Renderer {
       else if (weapon?.id === 'swordsman') this.drawSwordsman(p, t);
       else if (weapon?.id === 'staffking') this.drawStaffKing(p, t);
       else if (weapon?.id === 'nezha') this.drawNezha(p, t);
+      else if (weapon?.id === 'princess') this.drawPrincess(p, t);
       else this.sprite(p.hurt > 0 ? this.white : this.img, PLAYER_TILE, p.x, p.y + (p.moving ? Math.sin(t * 16) * 1.2 : 0) - 2, PLAYER_SIZE, p.face < 0);
     }
   }
@@ -985,6 +990,52 @@ export class Renderer {
     g.fillStyle = '#263b52'; g.fillRect(-5,-12,2,2); g.fillRect(3,-12,2,2);
     g.fillStyle = '#7b493e'; g.fillRect(-1,-6,2,1);
     if (p.hurt > 0) { g.globalAlpha = 0.28; g.fillStyle = '#fff'; g.fillRect(-14,-25,29,50); }
+    g.restore();
+  }
+
+  // 第五职业魔法公主：双丸子粉结、心形皇冠、粉白礼裙、星纱披风与魔法棒。
+  drawPrincess(p, t) {
+    const g = this.g;
+    const bob = p.moving ? Math.sin(t * 17) * 1.1 : Math.sin(t * 2.8) * 0.35;
+    g.save();
+    g.translate(p.x, p.y - 2 + bob);
+    if (p.face < 0) g.scale(-1, 1);
+    // 星心魔法棒
+    g.save();
+    g.translate(10, -8);
+    g.rotate(p.moving ? Math.sin(t * 17) * 0.2 : -0.24);
+    g.strokeStyle = '#f4c4ff'; g.lineWidth = 2.1; g.beginPath(); g.moveTo(7, 12); g.lineTo(7, -23); g.stroke();
+    g.fillStyle = '#e7a9ff'; g.fillRect(5, -24, 4, 5);
+    g.fillStyle = '#ff6bd6'; g.beginPath(); g.moveTo(7,-34); g.lineTo(10,-28); g.lineTo(7,-23); g.lineTo(4,-28); g.closePath(); g.fill();
+    g.fillStyle = '#fff0fb'; g.fillRect(6,-30,2,4);
+    g.restore();
+    // 星纱披风与粉色飘带
+    g.strokeStyle = 'rgba(220,160,255,0.9)'; g.lineWidth = 2.4;
+    g.beginPath(); g.moveTo(-8,-5); g.quadraticCurveTo(-22,-15+Math.sin(t*4)*3,-20,4); g.stroke();
+    g.beginPath(); g.moveTo(7,-5); g.quadraticCurveTo(22,-14+Math.sin(t*4+1)*3,19,5); g.stroke();
+    // 粉白蓬蓬裙
+    g.fillStyle = '#a94eae'; g.beginPath(); g.moveTo(-7,2); g.lineTo(7,2); g.lineTo(13,17); g.lineTo(-13,17); g.closePath(); g.fill();
+    g.fillStyle = '#ff72c9'; g.beginPath(); g.moveTo(-7,1); g.lineTo(7,1); g.lineTo(15,15); g.lineTo(-15,15); g.closePath(); g.fill();
+    g.fillStyle = '#ffe4f5'; g.fillRect(-12,12,24,3);
+    g.fillStyle = '#fff0fa'; g.fillRect(-8,-5,16,7);
+    g.fillStyle = '#ff9cda'; g.fillRect(-12,-4,7,8); g.fillRect(5,-4,7,8);
+    // 金色腰带与心形胸饰
+    g.fillStyle = '#e6b84f'; g.fillRect(-9,5,18,2);
+    g.fillStyle = '#ff4fb8'; g.fillRect(-2,3,5,5);
+    g.fillStyle = '#fff1a8'; g.fillRect(-1,4,3,2);
+    // 白色长袜与粉色靴子
+    g.fillStyle = '#fff0fb'; g.fillRect(-7,16,5,5); g.fillRect(2,16,5,5);
+    g.fillStyle = '#ff82d0'; g.fillRect(-8,20,7,3); g.fillRect(1,20,7,3);
+    g.fillStyle = '#f7c4ed'; g.fillRect(-7,20,5,1); g.fillRect(2,20,5,1);
+    // 脸、双丸子发髻与眼睛
+    g.fillStyle = '#f3c39e'; g.fillRect(-7,-18,14,13); g.fillRect(-9,-14,2,4); g.fillRect(7,-14,2,4);
+    g.fillStyle = '#342033'; g.fillRect(-8,-23,16,7); g.fillRect(-11,-23,5,5); g.fillRect(6,-23,5,5);
+    g.fillStyle = '#f28acb'; g.fillRect(-12,-22,3,4); g.fillRect(9,-22,3,4);
+    g.fillStyle = '#f4c64f'; g.fillRect(-5,-26,10,2);
+    g.fillStyle = '#ff4db8'; g.fillRect(-2,-28,4,3);
+    g.strokeStyle = '#342033'; g.lineWidth = 1.2; g.beginPath(); g.arc(-3.5,-13,1.5,0,Math.PI*2); g.arc(3.5,-13,1.5,0,Math.PI*2); g.stroke();
+    g.fillStyle = '#7d3b55'; g.fillRect(-1,-8,2,1);
+    if (p.hurt > 0) { g.globalAlpha = 0.25; g.fillStyle = '#fff'; g.fillRect(-15,-29,30,53); }
     g.restore();
   }
 
