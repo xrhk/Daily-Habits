@@ -39,22 +39,6 @@ export const WEAPONS = [
   },
 
   {
-    id: 'pistol',
-    name: '手枪',
-    art: 'pistol',
-    noun: '手枪',
-    projText: '多射一颗子弹',
-    behavior: 'bullet',
-    unlock: 0,
-    color: '#ffd76a',
-    desc: '起步最弱，但成长最快：追踪、汲取、致命词条更常出现，所有词条效果 ×1.25。子弹自带裂伤。',
-    base: { dmg: 8.2, rate: 4.36, proj: 1, range: 300, pspeed: 440, bulletR: 3, acc: 0.8, fanStep: 0.16, cc: 0.08, cm: 1.6, knock: 34, bleed: 6, buildF: 1 },
-    fx: { kind: 'tracer' },
-    affixPower: 1.25,
-    affinity: { homing: 6, leech: 2.5, crit: 1.8, critdmg: 1.6, bounce: 1.4, a_bleed: 1.6 },
-    early: ['homing'],
-  },
-  {
     id: 'rifle',
     name: '步枪',
     art: 'rifle',
