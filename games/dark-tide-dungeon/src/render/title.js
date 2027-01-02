@@ -299,7 +299,20 @@ export function drawTitleScene(r, t, weapon, color) {
     g.imageSmoothingEnabled = false;
   } else if (weapon?.id === 'staffking') {
     r.drawStaffKing({ x: px, y: py + bob, face: 1, moving: false, hurt: 0 }, t);
-  } else {
+  } else { else if (weapon?.id === 'nezha' && r.nezhaPortraitLoaded) {
+    const portraitH = Math.min(vh * 0.48, 320);
+    const portraitW = portraitH * 2 / 3;
+    g.save();
+    g.globalAlpha = 1;
+    g.imageSmoothingEnabled = true;
+    g.shadowColor = 'rgba(255,91,34,0.55)';
+    g.shadowBlur = 28;
+    g.drawImage(r.nezhaPortrait, px - portraitW / 2, py - portraitH * 0.68 + bob, portraitW, portraitH);
+    g.restore();
+    g.imageSmoothingEnabled = false;
+  } else if (weapon?.id === 'nezha') {
+    r.drawNezha({ x: px, y: py + bob, face: 1, moving: false, hurt: 0 }, t);
+  }
     r.sprite(r.img, 85, px, py + bob - 4, 66, false);
   }
   if (weapon && weapon.art && weapon.id !== 'mage') {
