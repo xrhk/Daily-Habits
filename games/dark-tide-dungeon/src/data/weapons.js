@@ -22,6 +22,23 @@
 
 export const WEAPONS = [
   {
+    id: 'mage',
+    name: '专属魔法师',
+    art: 'staff',
+    noun: '奥术法杖',
+    projText: '多一枚奥术飞弹',
+    behavior: 'bullet',
+    unlock: 0,
+    color: '#4c9cff',
+    desc: '专属职业：以奥术飞弹持续打击敌人，法杖晶石汇聚蓝色魔力。蓝金长袍与圆框眼镜是你的专属外观。',
+    base: { dmg: 10.5, rate: 2.05, proj: 1, range: 310, pspeed: 360, bulletR: 4, acc: 0.92, fanStep: 0.14, aoe: 18, cc: 0.08, cm: 1.7, knock: 24, frost: 3, buildF: 1.1 },
+    fx: { kind: 'orb' },
+    affixPower: 1.05,
+    affinity: { homing: 2, arc: 2, area: 1.8, multi: 1.5, a_frost: 1.8, crit: 1.3 },
+    early: ['homing'],
+  },
+
+  {
     id: 'pistol',
     name: '手枪',
     art: 'pistol',
