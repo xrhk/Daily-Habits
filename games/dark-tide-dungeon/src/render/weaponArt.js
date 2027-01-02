@@ -77,6 +77,15 @@ const ART = {
     r(g, 5, -3.5, 5, 7, '#e8d8b0');
     r(g, -3, -2, 3, 4, c);
   },
+  wand(g, c) {
+    // 公主星心魔法棒：金色细杖与粉紫心形宝石
+    r(g, -7, -1, 27, 2.5, '#d6a64c');
+    r(g, -6, -0.2, 25, 1, '#fff0a8');
+    r(g, 18, -3, 3, 6, '#f5cf67');
+    r(g, 21, -5, 7, 10, '#ff65c8');
+    r(g, 23, -3, 3, 5, '#fff0fb');
+    r(g, 25, -8, 3, 3, '#fff0fb');
+  },
   fireSpear(g, c) {
     // 火尖枪：红色枪杆、金色枪箍与火焰枪尖
     r(g, -8, -1.8, 39, 3.6, '#9d2b18');
@@ -119,7 +128,7 @@ const ART = {
 };
 
 // 枪口 / 尖端位置（相对握把），发光和枪口火焰用
-export const TIP = { sword: 29, goldenStaff: 33, fireSpear: 48, pistol: 12, rifle: 19, shotgun: 17, sniper: 24, staff: 15, flamer: 14, hammer: 15, tesla: 15, laser: 16, axe: 12, horn: 10, fist: 9 };
+export const TIP = { sword: 29, goldenStaff: 33, fireSpear: 48, wand: 28, pistol: 12, rifle: 19, shotgun: 17, sniper: 24, staff: 15, flamer: 14, hammer: 15, tesla: 15, laser: 16, axe: 12, horn: 10, fist: 9 };
 
 export function drawWeapon(g, art, x, y, ang, color, t, opts = {}) {
   const fn = ART[art] || ART.pistol;
