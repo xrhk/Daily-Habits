@@ -911,7 +911,42 @@ export class Renderer {
     g.ellipse(p.x, p.y + 12, 10, 3.5, 0, 0, TAU);
     g.fill();
     const blink = p.iframes > 0 && Math.floor(t * 30) % 2 === 0;
-    if (!blink) this.sprite(p.hurt > 0 ? this.white : this.img, PLAYER_TILE, p.x, p.y + (p.moving ? Math.sin(t * 16) * 1.2 : 0) - 2, PLAYER_SIZE, p.face < 0);
+    if (!blink) this.drawMage(p, t);
+  }
+
+  // 暗潮地牢专属主角：圆框眼镜少年法师，蓝金长袍。像素块绘制，避免额外素材依赖。
+  drawMage(p, t) {
+    const g = this.g;
+    const bob = p.moving ? Math.sin(t * 16) * 1.1 : Math.sin(t * 2.5) * 0.35;
+    g.save();
+    g.translate(p.x, p.y - 2 + bob);
+    if (p.face < 0) g.scale(-1, 1);
+    // 法杖与蓝色晶石
+    g.fillStyle = '#6b4329'; g.fillRect(10, -17, 2, 29);
+    g.fillStyle = '#d5a64c'; g.fillRect(9, -19, 4, 4);
+    g.fillStyle = '#1477ed'; g.fillRect(8, -24, 6, 6);
+    g.fillStyle = '#75dcff'; g.fillRect(10, -23, 2, 2);
+    // 披风轮廓与蓝金长袍
+    g.fillStyle = '#17285d'; g.fillRect(-10, -2, 20, 17); g.fillRect(-13, 3, 26, 10);
+    g.fillStyle = '#254b9b'; g.fillRect(-10, 0, 20, 13); g.fillRect(-12, 4, 24, 7);
+    g.fillStyle = '#e6b94f'; g.fillRect(-10, 1, 20, 2); g.fillRect(-12, 10, 24, 2);
+    g.fillStyle = '#f4d47a'; g.fillRect(-2, 1, 4, 10); g.fillRect(-5, 6, 10, 2);
+    // 靴子
+    g.fillStyle = '#493126'; g.fillRect(-8, 14, 6, 5); g.fillRect(3, 14, 6, 5);
+    g.fillStyle = '#a87948'; g.fillRect(-8, 17, 7, 2); g.fillRect(3, 17, 7, 2);
+    // 脸与耳朵
+    g.fillStyle = '#efbd91'; g.fillRect(-8, -15, 16, 13); g.fillRect(-10, -11, 2, 5); g.fillRect(8, -11, 2, 5);
+    // 黑色蓬松短发
+    g.fillStyle = '#17151d'; g.fillRect(-10, -19, 20, 6); g.fillRect(-8, -22, 16, 5); g.fillRect(-5, -24, 10, 3);
+    g.fillRect(-11, -16, 3, 5); g.fillRect(8, -17, 3, 5);
+    g.fillStyle = '#38313c'; g.fillRect(-6, -21, 4, 2); g.fillRect(2, -22, 4, 2);
+    // 圆框眼镜（角色识别标志）
+    g.strokeStyle = '#17151d'; g.lineWidth = 1.6;
+    g.beginPath(); g.arc(-4.2, -10, 3.5, 0, Math.PI * 2); g.arc(4.2, -10, 3.5, 0, Math.PI * 2); g.stroke();
+    g.fillStyle = '#263b52'; g.fillRect(-5, -11, 2, 2); g.fillRect(3, -11, 2, 2);
+    g.fillStyle = '#7b493e'; g.fillRect(-1, -5, 2, 1);
+    if (p.hurt > 0) { g.globalAlpha = 0.28; g.fillStyle = '#fff'; g.fillRect(-12, -24, 26, 44); }
+    g.restore();
   }
 
   drawWeaponFx(w, p, t) {
