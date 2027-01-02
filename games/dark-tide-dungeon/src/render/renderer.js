@@ -37,6 +37,10 @@ export class Renderer {
     this.g = canvas.getContext('2d', { alpha: false });
     if (!this.g) throw new Error('Canvas 2D 不可用');
     this.img = img;
+    this.magePortrait = new Image();
+    this.magePortraitLoaded = false;
+    this.magePortrait.onload = () => { this.magePortraitLoaded = true; };
+    this.magePortrait.src = './assets/42EE7758-D271-4B6B-9EE0-2F2BA159F799.png';
     this.white = tint(img, '#ffffff');
     this.ice = tint(img, 'rgba(120,200,255,0.55)');
     this.fire = tint(img, 'rgba(255,120,40,0.45)');
