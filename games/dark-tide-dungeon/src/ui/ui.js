@@ -208,7 +208,7 @@ export class UI {
     this.root.scrollTop = 0;
     const p = this.root.firstElementChild;
     // 音乐控制常驻主菜单；首次触摸/点击后解锁 iOS Safari 音频播放。
-    p.insertAdjacentHTML('beforeend', '<button class="bgm-toggle" type="button" aria-label="背景音乐">♫ 音乐开</button>');
+    p.insertAdjacentHTML('beforeend', '<button class="bgm-toggle" type="button" aria-label="背景音乐" style="position:fixed;right:18px;top:calc(14px + env(safe-area-inset-top));z-index:40;padding:8px 12px;border:1px solid rgba(217,178,106,.55);border-radius:20px;background:rgba(12,8,16,.88);color:#f3d28b;font-size:12px;letter-spacing:1px">♫ 音乐开</button>');
     const bgmBtn = p.querySelector('.bgm-toggle');
     const syncBgmButton = () => {
       bgmBtn.textContent = this.bgmMuted ? '♫ 音乐关' : '♫ 音乐开';
