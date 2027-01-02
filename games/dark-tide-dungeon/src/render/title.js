@@ -260,7 +260,8 @@ export function drawTitleScene(r, t, weapon, color) {
   g.beginPath();
   g.ellipse(px, py + 26, 22, 6, 0, 0, TAU);
   g.fill();
-  r.sprite(r.img, 85, px, py + bob - 4, 66, false);
+  if (weapon?.id === 'mage') r.drawMage({ x: px, y: py + bob, face: 1, moving: false, hurt: 0 }, t);
+  else r.sprite(r.img, 85, px, py + bob - 4, 66, false);
   if (weapon && weapon.art) {
     const ang = -0.35 + Math.sin(t * 1.1) * 0.06;
     if (weapon.behavior === 'sweep') drawWeapon(g, 'axe', px + 10, py + 6 + bob, -1.1, color, t, { scale: 2.6 });
