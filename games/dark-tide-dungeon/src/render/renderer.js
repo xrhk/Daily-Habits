@@ -49,6 +49,10 @@ export class Renderer {
     this.staffkingPortraitLoaded = false;
     this.staffkingPortrait.onload = () => { this.staffkingPortraitLoaded = true; };
     this.staffkingPortrait.src = './assets/9C1A582E-4594-4B4C-9294-49B5DB8FD4D2.png';
+    this.nezhaPortrait = new Image();
+    this.nezhaPortraitLoaded = false;
+    this.nezhaPortrait.onload = () => { this.nezhaPortraitLoaded = true; };
+    this.nezhaPortrait.src = './assets/C8E717F0-DB17-46C1-9CF6-6C7752065AB7.png';
     this.white = tint(img, '#ffffff');
     this.ice = tint(img, 'rgba(120,200,255,0.55)');
     this.fire = tint(img, 'rgba(255,120,40,0.45)');
@@ -927,8 +931,61 @@ export class Renderer {
       if (weapon?.id === 'mage') this.drawMage(p, t);
       else if (weapon?.id === 'swordsman') this.drawSwordsman(p, t);
       else if (weapon?.id === 'staffking') this.drawStaffKing(p, t);
+      else if (weapon?.id === 'nezha') this.drawNezha(p, t);
       else this.sprite(p.hurt > 0 ? this.white : this.img, PLAYER_TILE, p.x, p.y + (p.moving ? Math.sin(t * 16) * 1.2 : 0) - 2, PLAYER_SIZE, p.face < 0);
     }
+  }
+
+  // 第四职业哪吒：保留少年短发与黑框眼镜，红金护甲、混天绫、火尖枪与风火轮。
+  drawNezha(p, t) {
+    const g = this.g;
+    const bob = p.moving ? Math.sin(t * 18) * 1.25 : Math.sin(t * 3) * 0.35;
+    g.save();
+    g.translate(p.x, p.y - 2 + bob);
+    if (p.face < 0) g.scale(-1, 1);
+    // 火尖枪与火焰枪尖
+    g.save();
+    g.translate(11, -7);
+    g.rotate(p.moving ? Math.sin(t * 18) * 0.18 : -0.22);
+    g.fillStyle = '#9d2b18'; g.fillRect(8, -27, 3, 49);
+    g.fillStyle = '#ef5530'; g.fillRect(9, -26, 1, 47);
+    g.fillStyle = '#f4c65d'; g.fillRect(6, -29, 7, 3); g.fillRect(6, 19, 7, 3);
+    g.fillStyle = '#ff8a28'; g.beginPath(); g.moveTo(7, -29); g.lineTo(10, -39); g.lineTo(13, -29); g.fill();
+    g.fillStyle = '#fff0a0'; g.fillRect(9, -37, 2, 7);
+    g.restore();
+    // 混天绫飘带
+    g.strokeStyle = '#ef3328'; g.lineWidth = 3.2; g.lineCap = 'round';
+    g.beginPath(); g.moveTo(-8, -7); g.quadraticCurveTo(-22, -17 + Math.sin(t * 5) * 3, -19, -9); g.quadraticCurveTo(-27, 1, -18, 4); g.stroke();
+    g.beginPath(); g.moveTo(7, -5); g.quadraticCurveTo(22, -18 + Math.sin(t * 4) * 3, 19, -5); g.quadraticCurveTo(28, 6, 17, 8); g.stroke();
+    // 黑金内衬与白黑毛领外袍
+    g.fillStyle = '#211d2a'; g.fillRect(-10, -3, 20, 18); g.fillRect(-13, 3, 26, 10);
+    g.fillStyle = '#eee7d9'; g.fillRect(-10, -5, 20, 5); g.fillRect(-8, -7, 5, 3); g.fillRect(4, -7, 5, 3);
+    g.fillStyle = '#29212a'; for (const [x,y] of [[-8,-3],[-3,-1],[4,-3],[8,3],[-7,7],[2,10]]) g.fillRect(x,y,3,2);
+    // 金色护肩、护腕、红腰封与胸前金饰
+    g.fillStyle = '#9d6b2e'; g.fillRect(-13,-5,9,5); g.fillRect(4,-5,9,5);
+    g.fillStyle = '#f3c65e'; g.fillRect(-12,-5,7,1); g.fillRect(5,-5,7,1);
+    g.fillStyle = '#a52a22'; g.fillRect(-11,7,22,3);
+    g.fillStyle = '#edbd4e'; g.fillRect(-2,5,5,5);
+    g.fillStyle = '#d9a344'; g.fillRect(-13,1,3,7); g.fillRect(10,1,3,7);
+    // 火焰裤装与金边靴
+    g.fillStyle = '#2a2029'; g.fillRect(-9,13,7,6); g.fillRect(2,13,7,6);
+    g.fillStyle = '#d68b32'; g.fillRect(-9,16,7,2); g.fillRect(2,16,7,2);
+    // 风火轮光环与火焰拖尾
+    for (const x of [-7,7]) {
+      g.strokeStyle = '#ff7a24'; g.lineWidth = 2;
+      g.beginPath(); g.arc(x,20,4.2,0,Math.PI*2); g.stroke();
+      g.fillStyle = '#ffd45b'; g.fillRect(x-1,17,2,6);
+      g.fillStyle = '#ff6b20'; g.fillRect(x-2,23,2,3);
+    }
+    // 脸、短发和圆框眼镜
+    g.fillStyle = '#efbd91'; g.fillRect(-8,-16,16,13); g.fillRect(-10,-12,2,5); g.fillRect(8,-12,2,5);
+    g.fillStyle = '#17151d'; g.fillRect(-10,-20,20,6); g.fillRect(-8,-23,16,5); g.fillRect(-5,-25,10,3);
+    g.fillRect(-11,-16,3,5); g.fillRect(8,-17,3,5);
+    g.strokeStyle = '#17151d'; g.lineWidth = 1.6; g.beginPath(); g.arc(-4.2,-11,3.5,0,Math.PI*2); g.arc(4.2,-11,3.5,0,Math.PI*2); g.stroke();
+    g.fillStyle = '#263b52'; g.fillRect(-5,-12,2,2); g.fillRect(3,-12,2,2);
+    g.fillStyle = '#7b493e'; g.fillRect(-1,-6,2,1);
+    if (p.hurt > 0) { g.globalAlpha = 0.28; g.fillStyle = '#fff'; g.fillRect(-14,-25,29,50); }
+    g.restore();
   }
 
   // 第三职业专属棍圣：短发圆框眼镜、蓝色绒衣、金饰腰带与红金金箍棒。
