@@ -273,6 +273,17 @@ export function drawTitleScene(r, t, weapon, color) {
     g.imageSmoothingEnabled = false;
   } else if (weapon?.id === 'mage') {
     r.drawMage({ x: px, y: py + bob, face: 1, moving: false, hurt: 0 }, t);
+  } else if (weapon?.id === 'swordsman' && r.swordsmanPortraitLoaded) {
+    const portraitH = Math.min(vh * 0.46, 300);
+    const portraitW = portraitH * 2 / 3;
+    g.save();
+    g.globalAlpha = 1;
+    g.imageSmoothingEnabled = true;
+    g.shadowColor = 'rgba(55,130,255,0.48)';
+    g.shadowBlur = 24;
+    g.drawImage(r.swordsmanPortrait, px - portraitW / 2, py - portraitH * 0.68 + bob, portraitW, portraitH);
+    g.restore();
+    g.imageSmoothingEnabled = false;
   } else if (weapon?.id === 'swordsman') {
     r.drawSwordsman({ x: px, y: py + bob, face: 1, moving: false, hurt: 0 }, t);
   } else {
