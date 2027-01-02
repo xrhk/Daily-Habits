@@ -286,6 +286,19 @@ export function drawTitleScene(r, t, weapon, color) {
     g.imageSmoothingEnabled = false;
   } else if (weapon?.id === 'swordsman') {
     r.drawSwordsman({ x: px, y: py + bob, face: 1, moving: false, hurt: 0 }, t);
+  } else if (weapon?.id === 'staffking' && r.staffkingPortraitLoaded) {
+    const portraitH = Math.min(vh * 0.48, 320);
+    const portraitW = portraitH * 2 / 3;
+    g.save();
+    g.globalAlpha = 1;
+    g.imageSmoothingEnabled = true;
+    g.shadowColor = 'rgba(255,174,48,0.5)';
+    g.shadowBlur = 26;
+    g.drawImage(r.staffkingPortrait, px - portraitW / 2, py - portraitH * 0.68 + bob, portraitW, portraitH);
+    g.restore();
+    g.imageSmoothingEnabled = false;
+  } else if (weapon?.id === 'staffking') {
+    r.drawStaffKing({ x: px, y: py + bob, face: 1, moving: false, hurt: 0 }, t);
   } else {
     r.sprite(r.img, 85, px, py + bob - 4, 66, false);
   }
