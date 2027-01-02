@@ -917,6 +917,7 @@ export class Renderer {
     const blink = p.iframes > 0 && Math.floor(t * 30) % 2 === 0;
     if (!blink) {
       if (weapon?.id === 'mage') this.drawMage(p, t);
+      else if (weapon?.id === 'swordsman') this.drawSwordsman(p, t);
       else this.sprite(p.hurt > 0 ? this.white : this.img, PLAYER_TILE, p.x, p.y + (p.moving ? Math.sin(t * 16) * 1.2 : 0) - 2, PLAYER_SIZE, p.face < 0);
     }
   }
@@ -953,6 +954,42 @@ export class Renderer {
     g.fillStyle = '#263b52'; g.fillRect(-5, -11, 2, 2); g.fillRect(3, -11, 2, 2);
     g.fillStyle = '#7b493e'; g.fillRect(-1, -5, 2, 1);
     if (p.hurt > 0) { g.globalAlpha = 0.28; g.fillStyle = '#fff'; g.fillRect(-12, -24, 26, 44); }
+    g.restore();
+  }
+
+  // 专属剑客：保留短发与圆框眼镜，穿白色刺绣汉服、金色护肩与深蓝披风。
+  drawSwordsman(p, t) {
+    const g = this.g;
+    const bob = p.moving ? Math.sin(t * 16) * 1.1 : Math.sin(t * 2.5) * 0.35;
+    g.save();
+    g.translate(p.x, p.y - 2 + bob);
+    if (p.face < 0) g.scale(-1, 1);
+    // 飘动的深蓝披风与金边
+    g.fillStyle = '#17264a'; g.fillRect(-13, -3, 7, 17); g.fillRect(7, -1, 7, 15);
+    g.fillStyle = '#c99a45'; g.fillRect(-13, 10, 7, 2); g.fillRect(8, 10, 6, 2);
+    // 白色汉服外袍与黑白斑纹内衬
+    g.fillStyle = '#f2eee2'; g.fillRect(-10, -2, 20, 17); g.fillRect(-13, 3, 26, 9);
+    g.fillStyle = '#29252a';
+    for (const [x,y] of [[-8,2],[-3,5],[5,1],[8,8],[-7,10],[1,12]]) g.fillRect(x,y,3,2);
+    // 金色护肩、腰封与刺绣纹样
+    g.fillStyle = '#9b7137'; g.fillRect(-12, -4, 9, 5); g.fillRect(4, -4, 9, 5);
+    g.fillStyle = '#e8c36c'; g.fillRect(-11, -4, 7, 1); g.fillRect(5, -4, 7, 1);
+    g.fillStyle = '#b78b43'; g.fillRect(-10, 7, 20, 2); g.fillRect(-1, 1, 2, 11);
+    g.fillStyle = '#f7dda0'; g.fillRect(-2, 4, 4, 3);
+    // 黑色靴子与金属护腕
+    g.fillStyle = '#28232b'; g.fillRect(-8, 14, 6, 5); g.fillRect(3, 14, 6, 5);
+    g.fillStyle = '#c99a45'; g.fillRect(-8, 17, 7, 2); g.fillRect(3, 17, 7, 2);
+    g.fillStyle = '#b78b43'; g.fillRect(-13, 1, 3, 6); g.fillRect(10, 1, 3, 6);
+    // 脸、短发与标志性黑框圆眼镜
+    g.fillStyle = '#efbd91'; g.fillRect(-8, -16, 16, 13); g.fillRect(-10, -12, 2, 5); g.fillRect(8, -12, 2, 5);
+    g.fillStyle = '#17151d'; g.fillRect(-10, -20, 20, 6); g.fillRect(-8, -23, 16, 5); g.fillRect(-5, -25, 10, 3);
+    g.fillRect(-11, -17, 3, 5); g.fillRect(8, -18, 3, 5);
+    g.fillStyle = '#38313c'; g.fillRect(-6, -21, 4, 2); g.fillRect(2, -22, 4, 2);
+    g.strokeStyle = '#17151d'; g.lineWidth = 1.6;
+    g.beginPath(); g.arc(-4.2, -11, 3.5, 0, Math.PI * 2); g.arc(4.2, -11, 3.5, 0, Math.PI * 2); g.stroke();
+    g.fillStyle = '#263b52'; g.fillRect(-5, -12, 2, 2); g.fillRect(3, -12, 2, 2);
+    g.fillStyle = '#7b493e'; g.fillRect(-1, -6, 2, 1);
+    if (p.hurt > 0) { g.globalAlpha = 0.28; g.fillStyle = '#fff'; g.fillRect(-13, -25, 27, 44); }
     g.restore();
   }
 
