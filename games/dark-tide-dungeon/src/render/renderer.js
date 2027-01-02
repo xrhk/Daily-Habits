@@ -56,7 +56,8 @@ export class Renderer {
     this.princessPortrait = new Image();
     this.princessPortraitLoaded = false;
     this.princessPortrait.onload = () => { this.princessPortraitLoaded = true; };
-    this.princessPortrait.src = './assets/309D3744-FCBF-4516-92AD-C1FB6AB30E99.png';
+    this.princessPortrait.src = './assets/309D3744-FCBF-4516-92AD-C1FB6AB30E99.png?v=20270102';
+    this.princessPortrait.onerror = () => { this.princessPortraitLoaded = false; console.error('魔法公主立绘加载失败：', this.princessPortrait.src); };
     this.white = tint(img, '#ffffff');
     this.ice = tint(img, 'rgba(120,200,255,0.55)');
     this.fire = tint(img, 'rgba(255,120,40,0.45)');
