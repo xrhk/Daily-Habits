@@ -41,6 +41,10 @@ export class Renderer {
     this.magePortraitLoaded = false;
     this.magePortrait.onload = () => { this.magePortraitLoaded = true; };
     this.magePortrait.src = './assets/42EE7758-D271-4B6B-9EE0-2F2BA159F799.png';
+    this.swordsmanPortrait = new Image();
+    this.swordsmanPortraitLoaded = false;
+    this.swordsmanPortrait.onload = () => { this.swordsmanPortraitLoaded = true; };
+    this.swordsmanPortrait.src = './assets/0D820CFF-F8E6-4C72-AC86-736F4A628BDC.png';
     this.white = tint(img, '#ffffff');
     this.ice = tint(img, 'rgba(120,200,255,0.55)');
     this.fire = tint(img, 'rgba(255,120,40,0.45)');
