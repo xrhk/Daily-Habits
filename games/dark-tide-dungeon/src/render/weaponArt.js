@@ -77,6 +77,17 @@ const ART = {
     r(g, 5, -3.5, 5, 7, '#e8d8b0');
     r(g, -3, -2, 3, 4, c);
   },
+  goldenStaff(g, c) {
+    // 金箍棒：赤金棍身、双端金箍与发光如意纹
+    r(g, -8, -2.2, 37, 4.4, '#a83218');
+    r(g, -7, -3.2, 3, 6.4, '#ffd45e');
+    r(g, 24, -3.2, 4, 6.4, '#ffd45e');
+    r(g, 28, -2.6, 3, 5.2, '#fff0a0');
+    r(g, -4, -1.1, 27, 2.2, '#ef5830');
+    r(g, 4, -3.2, 3, 6.4, '#ffcf52');
+    r(g, 15, -3.2, 3, 6.4, '#ffcf52');
+    r(g, 29, -1.4, 4, 2.8, '#fff7c4');
+  },
   sword(g, c) {
     // 蓝金长剑：握柄、护手与发光剑刃
     r(g, -5, -1.5, 9, 3, '#7a4a25');
@@ -96,7 +107,7 @@ const ART = {
 };
 
 // 枪口 / 尖端位置（相对握把），发光和枪口火焰用
-export const TIP = { sword: 29, pistol: 12, rifle: 19, shotgun: 17, sniper: 24, staff: 15, flamer: 14, hammer: 15, tesla: 15, laser: 16, axe: 12, horn: 10, fist: 9 };
+export const TIP = { sword: 29, goldenStaff: 33, pistol: 12, rifle: 19, shotgun: 17, sniper: 24, staff: 15, flamer: 14, hammer: 15, tesla: 15, laser: 16, axe: 12, horn: 10, fist: 9 };
 
 export function drawWeapon(g, art, x, y, ang, color, t, opts = {}) {
   const fn = ART[art] || ART.pistol;
