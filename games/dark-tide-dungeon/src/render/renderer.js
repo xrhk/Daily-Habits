@@ -201,7 +201,7 @@ export class Renderer {
     this.drawEnemies(w, t, inView, p);
     this.drawCompanions(w, t);
     this.drawShooters(w, t);
-    this.drawPlayer(w, p, t);
+    this.drawPlayer(w, p, t, run.loadout.weapon);
     this.drawHeld(w, p, t, p.x, p.y, 1);
 
     // ---- 叠加发光层
@@ -879,7 +879,7 @@ export class Renderer {
     }
   }
 
-  drawPlayer(w, p, t) {
+  drawPlayer(w, p, t, weapon) {
     const g = this.g;
     // 脚下光环
     g.globalCompositeOperation = 'lighter';
@@ -912,7 +912,7 @@ export class Renderer {
     g.fill();
     const blink = p.iframes > 0 && Math.floor(t * 30) % 2 === 0;
     if (!blink) {
-      if (w?.id === 'mage') this.drawMage(p, t);
+      if (weapon?.id === 'mage') this.drawMage(p, t);
       else this.sprite(p.hurt > 0 ? this.white : this.img, PLAYER_TILE, p.x, p.y + (p.moving ? Math.sin(t * 16) * 1.2 : 0) - 2, PLAYER_SIZE, p.face < 0);
     }
   }
