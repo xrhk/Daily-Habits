@@ -911,7 +911,10 @@ export class Renderer {
     g.ellipse(p.x, p.y + 12, 10, 3.5, 0, 0, TAU);
     g.fill();
     const blink = p.iframes > 0 && Math.floor(t * 30) % 2 === 0;
-    if (!blink) this.drawMage(p, t);
+    if (!blink) {
+      if (w?.id === 'mage') this.drawMage(p, t);
+      else this.sprite(p.hurt > 0 ? this.white : this.img, PLAYER_TILE, p.x, p.y + (p.moving ? Math.sin(t * 16) * 1.2 : 0) - 2, PLAYER_SIZE, p.face < 0);
+    }
   }
 
   // 暗潮地牢专属主角：圆框眼镜少年法师，蓝金长袍。像素块绘制，避免额外素材依赖。
